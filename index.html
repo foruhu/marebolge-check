@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マーレボルジェ苦手チェック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, quiet and careful: a questionnaire before a dark campaign
+   IDEA a church questionnaire card: ink on paper, a crimson seal for NG
+   PICTURE the checklist itself, three tap buttons per line, with a live tally bar
+   COLOUR paper white / deep ink, crimson accent, muted amber for "苦手", sage for "大丈夫"
+   TYPE Shippori Mincho for the title, Noto Sans JP for everything else
+   LAYOUT one calm column (max 760px); sticky bottom bar with tally and copy */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141215);--card:light-dark(#ffffff,#1d1a1e);--ink:light-dark(#1b1719,#ece7e9);--sub:light-dark(#6b6266,#a59ca1);--line:light-dark(#e6e0e2,#332e33);--red:light-dark(#a3122a,#e5566b);--redbg:light-dark(#fbe7ea,#3a1820);--amb:light-dark(#9a6200,#e0b04d);--ambbg:light-dark(#fdf1d8,#352a14);--ok:light-dark(#2f6b4a,#78c49a);--fav:light-dark(#8a2a7a,#e08ad0);--favbg:light-dark(#f8e6f4,#35182f);--okbg:light-dark(#e3f2e8,#17301f);--head:light-dark(#1b1719,#0d0b0d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.top{background:var(--head);color:#f3eef0;padding:28px max(5vw,16px) 24px}
+.top .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(26px,5.4vw,38px);line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 small{display:block;font-size:.5em;font-weight:600;color:#d9c9ce;margin-top:6px;letter-spacing:0}
+.moon{width:64px;height:64px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:20px 0 8px;font-size:15px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:14px;color:var(--sub)}
+.legend b{font-weight:700}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:16px 0 4px}
+label.f{display:block;font-size:14px;color:var(--sub);font-weight:500}
+input[type=text],textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--sub)}
+section.cat{margin-top:26px}
+h2{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 span{font-size:13px;font-weight:400;color:var(--sub);white-space:nowrap}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{padding:10px 12px 10px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.lab{font-size:15.5px;line-height:1.45}
+.seg{display:flex;gap:4px}
+.seg button{font:inherit;font-size:13px;font-weight:700;width:52px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer;line-height:1.15;padding:2px}
+.seg button i{display:block;font-style:normal;font-size:17px}
+.seg button[aria-pressed=true].f{background:var(--favbg);border-color:var(--fav);color:var(--fav)}
+.seg button[aria-pressed=true].o{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.seg button[aria-pressed=true].t{background:var(--ambbg);border-color:var(--amb);color:var(--amb)}
+.seg button[aria-pressed=true].n{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.memo-t{font:inherit;font-size:13px;color:var(--sub);background:none;border:0;padding:6px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.memo{margin-top:6px;display:none}
+.row.open .memo{display:block}
+.row.has-f{box-shadow:inset 4px 0 0 var(--fav)}
+.row.has-n{box-shadow:inset 4px 0 0 var(--red)}
+.row.has-t{box-shadow:inset 4px 0 0 var(--amb)}
+.other{margin-top:26px}
+.extra{margin-top:30px}
+.extra h2{margin-bottom:4px}
+.dq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.dq .q{font-weight:700;font-size:15px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button,.chips button{font:inherit;font-size:14px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.opts button{flex:1 1 9em}
+.opts button[aria-pressed=true],.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.xcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 14px;margin:8px 0 10px;font-size:15px}
+.xcard b{display:block;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hopick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:10px;margin-top:10px}
+select{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px;min-height:46px}
+select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.rec{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.rec h2{margin-bottom:4px}
+.recp{margin:0 0 12px;font-size:14px;color:var(--sub)}
+.recbtn{background:var(--head);color:#f3eef0;border-color:var(--head)}
+.recbtn[disabled]{opacity:.45;cursor:not-allowed}
+.hos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px;margin-top:14px}
+.ho{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px}
+.ho b{font-family:"Shippori Mincho",serif;font-size:20px}
+.ho .pub{font-size:13px;color:var(--sub);line-height:1.45}
+.ho .v{font-weight:700;font-size:15px;margin-top:6px}
+.ho.g0{border-color:var(--fav);background:var(--favbg)}.ho.g0 .v{color:var(--fav)}
+.ho.g1{border-color:var(--ok);background:var(--okbg)}.ho.g1 .v{color:var(--ok)}
+.ho.g2 .v{color:var(--ink)}
+.ho.g3{border-color:var(--amb);background:var(--ambbg)}.ho.g3 .v{color:var(--amb)}
+.ho.g4{border-color:var(--red);background:var(--redbg)}.ho.g4 .v{color:var(--red)}
+.stale{font-size:13px;color:var(--red);margin:8px 0 0}
+.out{margin:26px 0 10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:14px/1.6 "Noto Sans JP",sans-serif;margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--head);color:#f3eef0;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.tally{flex:1;display:grid;gap:5px}
+.tally .nums{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{height:6px;border-radius:3px;background:#3a3438;display:flex;overflow:hidden}
+.meter span{display:block;height:100%;transition:width .25s}
+.copy{font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 18px;border-radius:10px;border:0;background:#c21b37;color:#fff;cursor:pointer;white-space:nowrap}
+.copy:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.toast.on{opacity:1}
+.fine{font-size:13px;color:var(--sub);margin:18px 0 0}
+.code{font:13px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;margin-top:8px}
+.codeerr{color:var(--red);font-size:14px;margin:8px 0 0}
+.mine{margin-top:12px}.mine summary{cursor:pointer;font-size:14px;color:var(--sub);min-height:32px}
+@media(max-width:560px){.line{grid-template-columns:minmax(0,1fr);gap:6px}.seg{width:100%}.seg button{flex:1;width:auto;font-size:12.5px}.lab{font-size:15px}.moon{width:48px;height:48px}.row{padding-left:12px}}
+@media(prefers-reduced-motion:reduce){.meter span,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>『マーレボルジェの獣』<small>苦手チェックシート（ネタバレなし）</small></h1>
+<svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#a3122a"/><circle cx="40" cy="26" r="20" fill="#2a1f24" opacity=".55"/><path d="M32 6v52M18 22h28" stroke="#f3eef0" stroke-width="3" stroke-linecap="round"/></svg>
+</div></header>
+
+<main class="wrap">
+<div class="note">
+<p>このシナリオに<b>出てこない項目も混ぜてあります</b>。ここに載っている＝シナリオに出る、ではありません。</p>
+<p>当てはまるものをタップしてください。気になることは「メモ」に書けます。終わったら下の「暗号をコピー」でKPに送ってください。</p>
+<p>コピーされるのは<b>KPだけが読める暗号</b>です。ほかの人に預けて届けてもらっても、中身は読まれません。</p>
+<div class="legend"><span><b style="color:var(--fav)">◎ 好き</b>（あるとうれしい）</span><span><b style="color:var(--ok)">◯ 大丈夫</b></span><span><b style="color:var(--amb)">△ 苦手</b>（ぼかせばOK）</span><span><b style="color:var(--red)">✕ NG</b></span><span>未回答＝わからない</span></div>
+</div>
+
+<div class="who">
+<div><label class="f" for="pl">PL名</label><input type="text" id="pl" autocomplete="off"></div>
+</div>
+<div class="tools">
+<button class="btn" id="fillok" type="button">未回答をすべて◯にする</button>
+<button class="btn" id="reset" type="button">全部リセット</button>
+</div>
+
+<div id="cats"></div>
+
+<section class="extra" aria-labelledby="dh">
+<h2 id="dh">描写の濃さの好み<span>全体の目安</span></h2>
+<p class="recp">上の項目で「大丈夫」でも、どのくらい詳しく描くのがいいかは人それぞれです。好みを教えてください。</p>
+<div id="depth"></div>
+</section>
+
+<section class="extra" aria-labelledby="sh">
+<h2 id="sh">つらくなったとき<span>いくつでも</span></h2>
+<div class="xcard"><b>セッション中はXカードを置きます。</b>つらい場面があったら、Xカードを押す（またはチャットに「X」と打つ）だけで大丈夫です。理由を言う必要はなく、KPはすぐにその場面を止めます。</div>
+<p class="recp">Xカードを使ったあと、またはつらくなったあと、どうしてほしいかを選んでください。KPだけに届きます。</p>
+<div class="chips" id="sig"></div>
+</section>
+
+<div class="other">
+<label class="f" for="etc">上記以外の苦手・NG、KPに伝えておきたいこと</label>
+<textarea id="etc" rows="3"></textarea>
+</div>
+
+<section class="rec" aria-labelledby="rech">
+<h2 id="rech">あなたへのおすすめHO<span id="recnote">全項目に答えると見られます</span></h2>
+<p class="recp">回答をもとに、選びやすいHOの目安を出します。理由は表示しません。最終的にはKPと相談して決めてください。回答によっては、KPから事前に相談の連絡がいくことがあります（全員に同じ案内を出しています）。</p>
+<button class="btn recbtn" id="recbtn" type="button">おすすめHOを見る</button>
+<div class="hos" id="hos" hidden></div>
+</section>
+
+<section class="extra" aria-labelledby="hh">
+<h2 id="hh">やりたいHOの希望<span>決まっていなければ空欄でOK</span></h2>
+<p class="recp">KPがHOを割り振るときの参考にします。</p>
+<div class="hopick">
+<div><label class="f" for="h0">第1希望</label><select id="h0" data-h="0"></select></div>
+<div><label class="f" for="h1">第2希望</label><select id="h1" data-h="1"></select></div>
+<div><label class="f" for="h2">第3希望</label><select id="h2" data-h="2"></select></div>
+</div>
+</section>
+
+<div class="out">
+<h2>KPに送る暗号<span>KPだけが読めます</span></h2>
+<textarea id="code" class="code" rows="4" readonly aria-label="KPに送る暗号"></textarea>
+<p class="codeerr" id="codeerr" hidden>この端末では暗号を作れませんでした。ブラウザを最新にするか、別の端末で開いてください。</p>
+<details class="mine"><summary>自分の回答を確認する（この画面だけに表示）</summary><pre id="preview"></pre></details>
+</div>
+<p class="fine">回答はこの端末のブラウザにだけ一時保存されます。KPには自動で届かないので、必ず暗号をコピーして送ってください。暗号は作るたびに文字列が変わりますが、どれでも同じ内容として読めます。</p>
+</main>
+
+<div class="bar"><div class="in">
+<div class="tally"><div class="nums" id="nums"></div><div class="meter" id="meter"></div></div>
+<button class="copy" id="copy" type="button">暗号をコピー</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const DATA=[
+["暴力・流血",["流血・出血の描写","遺体の描写（損壊した遺体を含む）","身体の欠損・切断","首の切断・頭部の描写","目・眼球への危害","刃物・銃による暴力","拷問","焼死・火災","溺死・水難","窒息・狭い場所に閉じ込められる"]],
+["医療・身体",["手術・医療行為の生々しい描写","臓器や身体の一部の移植","人体実験","身体が怪物のように変化する","腐敗・ただれた皮膚","寄生（体内に何かが入り込む）","病気・余命が限られている"]],
+["子ども",["子どもの死","子どもへの暴力・虐待","子どもの誘拐・行方不明","妊娠・出産・乳幼児"]],
+["性・恋愛",["性的な描写","性暴力をほのめかす表現","恋愛描写","近親間の恋愛"]],
+["食・生理的嫌悪",["食人（人肉を食べる）","得体の知れない物を食べる・体に取り込む","虫","蛇・爬虫類","触手","嘔吐・排泄","悪臭の描写（焼ける臭いなど）"]],
+["動物",["動物の死・動物への危害","動物（犬など）が人を襲う"]],
+["精神・人間関係",["家族の死（殺害を含む）","親しい人（NPC）の死","きょうだいとの別れ・対立","信頼していた人の裏切り","記憶を失う・記憶の改ざん","自己犠牲・自ら命を差し出す選択","自殺・自傷","狂気・精神の崩壊","洗脳・脅されて悪事に加担する","いじめ・孤立","差別"]],
+["社会・宗教",["宗教・聖職者が主題","カルト教団","警察など公的機関の腐敗","実在の犯罪（強盗・闇バイトなど）への言及","実在の地名が舞台","戦争・テロ","自然災害"]],
+["遊び方",["PCのロスト（死亡・続行不能）","PvP（PC同士の対立・戦闘）の可能性","PCの身体が欠けるルール","PCに決まった過去がある（秘匿HO）","1人だけの個別シーンが多い","長時間のセッション（合計20時間以上）"]]
+];
+const KEY="marebolge-check-v1";
+const HOS=[
+["HO1","リーダー。魔術の知識に秀でる",{"記憶を失う・記憶の改ざん":2,"遺体の描写（損壊した遺体を含む）":2,"性暴力をほのめかす表現":2,"人体実験":1,"子どもの死":1,"手術・医療行為の生々しい描写":1,"親しい人（NPC）の死":1}],
+["HO2","魔弾の射手。水銀弾で獣を撃つ",{"家族の死（殺害を含む）":2,"動物（犬など）が人を襲う":2,"子どもの誘拐・行方不明":2,"人体実験":2,"臓器や身体の一部の移植":2,"病気・余命が限られている":2,"きょうだいとの別れ・対立":2,"警察など公的機関の腐敗":2,"手術・医療行為の生々しい描写":2,"親しい人（NPC）の死":2,"自己犠牲・自ら命を差し出す選択":1,"刃物・銃による暴力":1}],
+["HO3","投擲武器の使い手。隻眼の魔眼で闇を視る",{"家族の死（殺害を含む）":2,"子どもの誘拐・行方不明":2,"目・眼球への危害":2,"手術・医療行為の生々しい描写":2,"人体実験":2,"臓器や身体の一部の移植":2,"きょうだいとの別れ・対立":2,"狂気・精神の崩壊":2,"子どもへの暴力・虐待":2,"自殺・自傷":2,"自己犠牲・自ら命を差し出す選択":2,"病気・余命が限られている":1,"子どもの死":1,"動物（犬など）が人を襲う":1,"首の切断・頭部の描写":1}],
+["HO4","継ぎ接ぎの身体。強靭な力ですべてを壊す",{"食人（人肉を食べる）":2,"臓器や身体の一部の移植":2,"子どもの死":2,"子どもへの暴力・虐待":2,"人体実験":2,"信頼していた人の裏切り":2,"身体が怪物のように変化する":2,"親しい人（NPC）の死":2,"得体の知れない物を食べる・体に取り込む":1,"腐敗・ただれた皮膚":1,"自己犠牲・自ら命を差し出す選択":1,"病気・余命が限られている":1,"首の切断・頭部の描写":1}]];
+const GRADES=["特におすすめ","おすすめ","選べそう","注意して選ぶ","避けた方がよさそう"];
+let rec=null;
+const KPPUB={"kty": "EC", "x": "45V0F3iTR9buhUFcQd5Zd0Z9FffyVcpbF0GpLdiWkEg", "y": "KdHd0mwrco81izZKqDxC7LnZqXVb-OOtjz7m7S8cROo", "crv": "P-256"};
+let code="",seq=0;
+const b64u=u=>{let b="";u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const seal=async obj=>{
+  const cs=crypto.subtle;
+  const pub=await cs.importKey("jwk",KPPUB,{name:"ECDH",namedCurve:"P-256"},false,[]);
+  const eph=await cs.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]);
+  const key=await cs.deriveKey({name:"ECDH",public:pub},eph.privateKey,{name:"AES-GCM",length:256},false,["encrypt"]);
+  const raw=new Uint8Array(await cs.exportKey("raw",eph.publicKey));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await cs.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj))));
+  const all=new Uint8Array(raw.length+iv.length+ct.length);all.set(raw,0);all.set(iv,raw.length);all.set(ct,raw.length+iv.length);
+  return "【マーレボルジェ苦手チェック／KP専用】\nMB1."+b64u(all)};
+const payload=()=>{const m={};items.forEach((x,i)=>{if(st.m[x.id])m[i]=st.m[x.id]});return {v:3,p:st.pl,a:items.map(x=>st.a[x.id]||"-").join(""),m,e:st.etc,d:[st.d.g||"",st.d.m||""],c:st.c,h:st.h}};
+const DEPTH=[["g","グロ・暴力の描写"],["m","精神的につらい場面"]];
+const DOPT=[["s","しっかり描いてほしい"],["c","控えめにしてほしい"],["b","ぼかす・省略してほしい"]];
+const SIGS=[["skip","その場面をすぐ飛ばして先へ進めてほしい"],["soft","描写をぼかして、そのまま続けてほしい"],["break","少し休憩を入れてほしい"],["quiet","理由は聞かず、そっとしておいてほしい"],["dm","KPから個別に声をかけてほしい"],["after","セッション後に少し話す時間がほしい"],["none","特に希望はない"]];
+const HOPT=[["","選ばない"],["HO1","HO1"],["HO2","HO2"],["HO3","HO3"],["HO4","HO4"],["any","どれでもいい"]];
+const refreshCode=()=>{const my=++seq;
+  if(!(window.crypto&&crypto.subtle)){$("codeerr").hidden=false;return}
+  seal(payload()).then(c=>{if(my!==seq)return;code=c;$("code").value=c;$("codeerr").hidden=true}).catch(()=>{if(my===seq)$("codeerr").hidden=false})};
+const items=[];DATA.forEach(([c,l],ci)=>l.forEach((t,i)=>items.push({id:"i"+ci+"_"+i,cat:c,t})));
+let st={a:{},m:{},pl:"",etc:"",d:{g:"",m:""},c:[],h:["","",""]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.a)st=Object.assign(st,s)}catch(e){}
+if(!st.d||typeof st.d!=="object")st.d={g:"",m:""};if(!Array.isArray(st.c))st.c=[];delete st.s;if(!Array.isArray(st.h)||st.h.length!==3)st.h=["","",""];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const OPTS=[["f","◎","好き"],["o","◯","大丈夫"],["t","△","苦手"],["n","✕","NG"]];
+$("cats").innerHTML=DATA.map(([c,l],ci)=>`<section class="cat"><h2>${esc(c)}<span id="c${ci}"></span></h2><div class="list">${l.map((t,i)=>{const id="i"+ci+"_"+i;return `<div class="row" id="r_${id}"><div class="line"><div class="lab" id="l_${id}">${esc(t)}</div><div class="seg" role="group" aria-labelledby="l_${id}">${OPTS.map(([k,s,w])=>`<button type="button" class="${k}" data-id="${id}" data-v="${k}" aria-pressed="false"><i>${s}</i>${w}</button>`).join("")}</div></div><button type="button" class="memo-t" data-memo="${id}">メモ</button><div class="memo"><input type="text" id="m_${id}" data-mid="${id}" aria-label="${esc(t)}のメモ" placeholder="どの程度なら大丈夫か、など"></div></div>`}).join("")}</div></section>`).join("");
+$("depth").innerHTML=DEPTH.map(([k,q])=>`<div class="dq" role="group" aria-label="${q}"><div class="q">${q}</div><div class="opts">${DOPT.map(([v,l])=>`<button type="button" data-dk="${k}" data-dv="${v}" aria-pressed="false">${l}</button>`).join("")}</div></div>`).join("");
+$("sig").innerHTML=SIGS.map(([k,l])=>`<button type="button" data-sig="${k}" aria-pressed="false">${l}</button>`).join("");
+[0,1,2].forEach(i=>{$("h"+i).innerHTML=HOPT.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const text=()=>{
+  const g=v=>items.filter(x=>st.a[x.id]===v).map(x=>"・"+x.t+(st.m[x.id]?"（"+st.m[x.id]+"）":""));
+  const n=g("n"),t=g("t"),f=g("f"),un=items.filter(x=>!st.a[x.id]).length;
+  const memoOk=items.filter(x=>!["n","t","f"].includes(st.a[x.id])&&st.m[x.id]).map(x=>"・"+x.t+"（"+st.m[x.id]+"）");
+  let s="『マーレボルジェの獣』苦手チェック\n";
+  s+="PL："+(st.pl||"未記入")+"\n\n";
+  s+="■ NG（"+n.length+"）\n"+(n.length?n.join("\n"):"なし")+"\n\n";
+  s+="■ 苦手・ぼかせばOK（"+t.length+"）\n"+(t.length?t.join("\n"):"なし")+"\n\n";
+  s+="■ 好き・あるとうれしい（"+f.length+"）\n"+(f.length?f.join("\n"):"なし")+"\n";
+  if(memoOk.length)s+="\n■ その他のメモ\n"+memoOk.join("\n")+"\n";
+  if(st.etc.trim())s+="\n■ 上記以外・伝えたいこと\n"+st.etc.trim()+"\n";
+  const dl=DEPTH.map(([k,q])=>{const o=DOPT.find(x=>x[0]===st.d[k]);return "・"+q+"："+(o?o[1]:"未回答")});
+  s+="\n■ 描写の濃さ\n"+dl.join("\n")+"\n";
+  s+="\n■ つらくなったあとの対応\n"+(st.c.length?SIGS.filter(x=>st.c.includes(x[0])).map(x=>"・"+x[1]).join("\n"):"未回答")+"\n";
+  const hl=st.h.map((v,i)=>v?"第"+(i+1)+"希望："+(v==="any"?"どれでもいい":v):"").filter(Boolean);
+  s+="\n■ HOの希望\n"+(hl.length?hl.join("\n"):"なし")+"\n";
+  s+="\n未回答："+un+"件（わからない扱い）";
+  if(rec)s+="\n\n■ おすすめHOの目安\n"+rec.map(r=>r.ho+"："+GRADES[r.g]).join("\n");
+  return s};
+const render=()=>{
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",st.a[b.dataset.id]===b.dataset.v?"true":"false"));
+  items.forEach(x=>{const r=$("r_"+x.id);r.classList.toggle("has-n",st.a[x.id]==="n");r.classList.toggle("has-f",st.a[x.id]==="f");r.classList.toggle("has-t",st.a[x.id]==="t");if(st.m[x.id])r.classList.add("open")});
+  DATA.forEach(([c,l],ci)=>{const d=l.filter((t,i)=>st.a["i"+ci+"_"+i]).length;$("c"+ci).textContent=d+" / "+l.length});
+  const c={f:0,o:0,t:0,n:0};items.forEach(x=>{if(st.a[x.id])c[st.a[x.id]]++});
+  const tot=items.length,done=c.f+c.o+c.t+c.n;
+  $("nums").textContent="回答 "+done+"/"+tot+"　◎"+c.f+"　◯"+c.o+"　△"+c.t+"　✕"+c.n;
+  $("meter").innerHTML=[["f","#e08ad0"],["o","#78c49a"],["t","#e0b04d"],["n","#e5566b"]].map(([k,col])=>`<span style="width:${c[k]/tot*100}%;background:${col}"></span>`).join("");
+  document.querySelectorAll("[data-dk]").forEach(b=>b.setAttribute("aria-pressed",st.d[b.dataset.dk]===b.dataset.dv?"true":"false"));
+  document.querySelectorAll("[data-sig]").forEach(b=>b.setAttribute("aria-pressed",st.c.includes(b.dataset.sig)?"true":"false"));
+  [0,1,2].forEach(i=>{const sel=$("h"+i);sel.value=st.h[i];[...sel.options].forEach(o=>{o.disabled=!!o.value&&o.value!=="any"&&st.h.some((v,j)=>j!==i&&v===o.value)})});
+  const left=items.filter(x=>!st.a[x.id]).length;
+  $("recbtn").disabled=left>0;
+  $("recnote").textContent=left>0?"あと"+left+"項目":"";
+  ($("preview").textContent=text(),refreshCode())};
+const grade=w=>{let sc=0,fav=0,hardNg=false;for(const k in w){const it=items.find(x=>x.t===k);const v=it&&st.a[it.id];if(v==="n"){sc+=w[k]*3;if(w[k]>=2)hardNg=true}else if(v==="t")sc+=w[k];else if(v==="f")fav+=w[k]}
+  if(hardNg)return 4;
+  if(sc===0)return fav>=3?0:1;
+  if(sc<=3)return fav>=sc+3?1:2;
+  return 3};
+const showRec=()=>{
+  rec=HOS.map(([ho,pub,w])=>({ho,pub,g:grade(w)}));
+  $("hos").hidden=false;
+  $("hos").innerHTML=rec.map(r=>`<div class="ho g${r.g}"><b>${esc(r.ho)}</b><span class="pub">${esc(r.pub)}</span><span class="v">${GRADES[r.g]}</span></div>`).join("");
+  ($("preview").textContent=text(),refreshCode())};
+const clearRec=()=>{if(!rec)return;rec=null;$("hos").hidden=true;$("hos").innerHTML="";};
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".seg button");
+  if(b){const id=b.dataset.id,v=b.dataset.v;if(st.a[id]===v)delete st.a[id];else st.a[id]=v;clearRec();save();render();return}
+  const dk=e.target.closest("[data-dk]");
+  if(dk){const k=dk.dataset.dk,v=dk.dataset.dv;st.d[k]=st.d[k]===v?"":v;save();render();return}
+  const sg=e.target.closest("[data-sig]");
+  if(sg){const k=sg.dataset.sig;if(st.c.includes(k))st.c=st.c.filter(x=>x!==k);else st.c=k==="none"?["none"]:[...st.c.filter(x=>x!=="none"),k];save();render();return}
+  const m=e.target.closest("[data-memo]");
+  if(m){const r=$("r_"+m.dataset.memo);r.classList.toggle("open");if(r.classList.contains("open"))$("m_"+m.dataset.memo).focus()}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.mid){const v=t.value.trim();if(v)st.m[t.dataset.mid]=v;else delete st.m[t.dataset.mid]}
+  else if(t.id==="pl"||t.id==="etc")st[t.id]=t.value;
+  else return;
+  save();($("preview").textContent=text(),refreshCode())});
+$("pl").value=st.pl;$("etc").value=st.etc;
+$("recbtn").addEventListener("click",showRec);
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.h===undefined)return;st.h[+t.dataset.h]=t.value;save();render()});
+items.forEach(x=>{if(st.m[x.id])$("m_"+x.id).value=st.m[x.id]});
+let undo=null;
+const toast=(msg,act)=>{const el=$("toast");el.textContent=msg;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2400)};
+$("fillok").addEventListener("click",()=>{let k=0;items.forEach(x=>{if(!st.a[x.id]){st.a[x.id]="o";k++}});if(k)clearRec();save();render();toast(k?"未回答の"+k+"件を◯にしました":"未回答はありません")});
+let armed=false;
+$("reset").addEventListener("click",e=>{
+  if(!armed){armed=true;e.target.textContent="もう一度押すとリセット";setTimeout(()=>{armed=false;e.target.textContent="全部リセット"},3000);return}
+  armed=false;e.target.textContent="全部リセット";
+  st={a:{},m:{},pl:st.pl,etc:"",d:{g:"",m:""},c:[],h:["","",""]};$("etc").value="";clearRec();
+  document.querySelectorAll("[data-mid]").forEach(i=>i.value="");document.querySelectorAll(".row").forEach(r=>r.classList.remove("open"));
+  save();render();toast("回答をリセットしました")});
+const selectCode=msg=>{const c=$("code");c.scrollIntoView({block:"center"});c.focus();c.select();toast(msg)};
+$("copy").addEventListener("click",()=>{
+  if(!code){selectCode("暗号を作っています。少し待ってもう一度押してください");return}
+  const left=items.filter(x=>!st.a[x.id]).length;
+  const done=()=>toast(left?"コピーしました（未回答"+left+"件）。KPに貼り付けて送ってください":"コピーしました。KPに貼り付けて送ってください");
+  try{navigator.clipboard.writeText(code).then(done,()=>selectCode("自動コピーできませんでした。選択された暗号をコピーしてください"))}
+  catch(err){selectCode("自動コピーできませんでした。選択された暗号をコピーしてください")}
+});
+render();
+}
+</script>
+</body>
+</html>
