@@ -117,8 +117,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1p
 <main class="wrap">
 <div class="note">
 <p>このシナリオに<b>出てこない項目も混ぜてあります</b>。ここに載っている＝シナリオに出る、ではありません。</p>
-<p>当てはまるものをタップしてください。気になることは「メモ」に書けます。終わったら下の「暗号をコピー」でKPに送ってください。</p>
-<p>コピーされるのは<b>KPだけが読める暗号</b>です。ほかの人に預けて届けてもらっても、中身は読まれません。</p>
+<p>当てはまるものをタップしてください。気になることは「メモ」に書けます。終わったら下の「暗号をコピー」で、回答を集めている人（KPや取りまとめ役）に送ってください。</p>
+<p>コピーされるのは<b>KPだけが読める暗号</b>です。途中で誰の手を通っても、中身は読まれません。</p>
 <div class="legend"><span><b style="color:var(--fav)">◎ 好き</b>（あるとうれしい）</span><span><b style="color:var(--ok)">◯ 大丈夫</b></span><span><b style="color:var(--amb)">△ 苦手</b>（ぼかせばOK）</span><span><b style="color:var(--red)">✕ NG</b></span><span>未回答＝わからない</span></div>
 </div>
 
@@ -141,7 +141,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1p
 <section class="extra" aria-labelledby="sh">
 <h2 id="sh">つらくなったとき<span>いくつでも</span></h2>
 <div class="xcard"><b>セッション中はXカードを置きます。</b>つらい場面があったら、Xカードを押す（またはチャットに「X」と打つ）だけで大丈夫です。理由を言う必要はなく、KPはすぐにその場面を止めます。</div>
-<p class="recp">Xカードを使ったあと、またはつらくなったあと、どうしてほしいかを選んでください。KPだけに届きます。</p>
+<p class="recp">Xカードを使ったあと、またはつらくなったあと、どうしてほしいかを選んでください。KPだけが読めます。</p>
 <div class="chips" id="sig"></div>
 </section>
 
@@ -168,12 +168,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1p
 </section>
 
 <div class="out">
-<h2>KPに送る暗号<span>KPだけが読めます</span></h2>
-<textarea id="code" class="code" rows="4" readonly aria-label="KPに送る暗号"></textarea>
+<h2>提出用の暗号<span>KPだけが読めます</span></h2>
+<textarea id="code" class="code" rows="4" readonly aria-label="提出用の暗号"></textarea>
 <p class="codeerr" id="codeerr" hidden>この端末では暗号を作れませんでした。ブラウザを最新にするか、別の端末で開いてください。</p>
 <details class="mine"><summary>自分の回答を確認する（この画面だけに表示）</summary><pre id="preview"></pre></details>
 </div>
-<p class="fine">回答はこの端末のブラウザにだけ一時保存されます。KPには自動で届かないので、必ず暗号をコピーして送ってください。暗号は作るたびに文字列が変わりますが、どれでも同じ内容として読めます。</p>
+<p class="fine">回答はこの端末のブラウザにだけ一時保存されます。自動では届かないので、必ず暗号をコピーして送ってください。暗号は作るたびに文字列が変わりますが、どれでも同じ内容として読めます。</p>
 </main>
 
 <div class="bar"><div class="in">
@@ -315,7 +315,7 @@ const selectCode=msg=>{const c=$("code");c.scrollIntoView({block:"center"});c.fo
 $("copy").addEventListener("click",()=>{
   if(!code){selectCode("暗号を作っています。少し待ってもう一度押してください");return}
   const left=items.filter(x=>!st.a[x.id]).length;
-  const done=()=>toast(left?"コピーしました（未回答"+left+"件）。KPに貼り付けて送ってください":"コピーしました。KPに貼り付けて送ってください");
+  const done=()=>toast(left?"コピーしました（未回答"+left+"件）。回答を集めている人に送ってください":"コピーしました。回答を集めている人に送ってください");
   try{navigator.clipboard.writeText(code).then(done,()=>selectCode("自動コピーできませんでした。選択された暗号をコピーしてください"))}
   catch(err){selectCode("自動コピーできませんでした。選択された暗号をコピーしてください")}
 });
